@@ -2,7 +2,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from src.registry import audit_availability, get_source, load_registry, resolve_raw_file
+from src.io.registry import audit_availability, get_source, load_registry, resolve_raw_file
 
 
 def test_registry_loads_and_enforces_unique_source_id(tmp_path: Path):

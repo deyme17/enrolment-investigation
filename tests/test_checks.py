@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from src.checks import assert_total, assert_unique_key, safe_ratio
+from src.validate.checks import assert_total, assert_unique_key, safe_ratio
 
 
 def test_unique_key_passes_and_fails():

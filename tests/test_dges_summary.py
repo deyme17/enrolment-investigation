@@ -1,7 +1,7 @@
 from pathlib import Path
 import pandas as pd
 import pytest
-from src.checks import assert_unique_key
+from src.validate.checks import assert_unique_key
 
 CSV = Path("data/raw/dges/dges_guide_L143_summary_transcribed.csv")
 
