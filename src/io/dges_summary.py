@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+
 import pandas as pd
 
 from src.validate.checks import assert_unique_key, safe_ratio

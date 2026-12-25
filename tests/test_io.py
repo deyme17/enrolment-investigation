@@ -1,6 +1,6 @@
 from pathlib import Path
-import pytest
 
+import pytest
 from src.io.dges_summary import load_dges_summary
 from src.io.infocursos import load_infocursos_sheet
 

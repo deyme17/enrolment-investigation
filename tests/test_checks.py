@@ -1,6 +1,5 @@
 import pandas as pd
 import pytest
-
 from src.validate.checks import assert_total, assert_unique_key, safe_ratio
 
 

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+
 import pandas as pd
 
 from src.validate.checks import assert_unique_key
@@ -39,13 +40,13 @@ def load_infocursos_sheet(
 
     # InfoCursos sheets has header rows before the table.
     header_idx = raw.index[raw.iloc[:, 0].fillna("").str.contains("Instituição", case=False, na=False)]
-    
+
     if len(header_idx) == 0:
         # locate the first row where column 3 matches a 4-digit organic-unit code.
         code_rows = raw.index[raw.iloc[:, 3].fillna("").str.fullmatch(r"\d{4}")]
         if len(code_rows) == 0:
             raise ValueError(f"Could not locate table rows in {path.name} [{sheet_name}]")
-        
+
         start_row = int(code_rows[0])
         df = raw.iloc[start_row:].copy().reset_index(drop=True)
         base_cols = [
