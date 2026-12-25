@@ -4,6 +4,7 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from src.constants import COMPRESSION_COUNT_COLS, INFOCURSOS_SHEETS_SLUGS, PROCESSED_DIR, TARGET_INST_CODES
 from src.io.dges_summary import load_dges_summary
 from src.io.infocursos import load_infocursos_sheet
 from src.io.registry import audit_availability, load_registry
@@ -11,15 +12,6 @@ from src.transform.metrics import (
     apply_small_cell_suppression,
     compute_cna_phase_metrics,
 )
-
-PROCESSED_DIR = Path("data/processed")
-
-COMPRESSION_COUNT_COLS = ["first_preferences", "total_applications", "placements"]
-TARGET_INST_CODES = {"3243", "3053", "3118"}  # UPTomar/ESTA, IPCB, ISEL
-INFOCURSOS_SHEETS_SLUGS = [
-    ("Formas Ingresso", "infocursos_entry_routes"),
-    ("Situacao Apos 1 Ano", "infocursos_after_1y"),
-]
 
 
 def run_pipeline(

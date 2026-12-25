@@ -4,21 +4,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from src.constants import DISALLOWED_LICENCIATURA_SHEETS, SUPPORTED_INFOCURSOS_SHEETS
 from src.validate.checks import assert_unique_key
-
-DISALLOWED_LICENCIATURA_SHEETS = {"Numero Inscritos"}
-
-SUPPORTED_SHEETS = {
-    "Formas Ingresso",
-    "Percentil Entrada",
-    "Situacao Apos 1 Ano",
-    "Classificacoes Finais",
-    "Inscritos por Sexo",
-    "Inscritos por Nacionalidade",
-    "Inscritos por Idade",
-    "Desemprego Registado",
-    "Taxa de Conclusao",
-}
 
 
 def load_infocursos_sheet(
@@ -32,7 +19,7 @@ def load_infocursos_sheet(
         raise ValueError(
             f"Sheet {sheet_name!r} is disallowed for licenciatura intake analysis per PROBLEM.md §5."
         )
-    if sheet_name not in SUPPORTED_SHEETS:
+    if sheet_name not in SUPPORTED_INFOCURSOS_SHEETS:
         raise ValueError(f"Unsupported InfoCursos sheet: {sheet_name!r}")
 
     path = Path(xlsx_path)

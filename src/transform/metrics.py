@@ -2,9 +2,8 @@ from __future__ import annotations
 
 import pandas as pd
 
+from src.constants import SUPPRESSION_THRESHOLD
 from src.validate.checks import safe_ratio
-
-SUPPRESSION_THRESHOLD = 5
 
 
 def apply_small_cell_suppression(

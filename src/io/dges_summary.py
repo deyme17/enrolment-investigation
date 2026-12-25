@@ -4,11 +4,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from src.constants import DGES_FLOAT_COLS, DGES_INT_COLS, DGES_TEXT_COLS
 from src.validate.checks import assert_unique_key, safe_ratio
-
-TEXT_COLS = ["academic_year", "inst_code", "inst_name", "course_code", "course_name", "cnaef_code"]
-INT_COLS = ["phase", "places", "first_preferences", "total_applications", "placements"]
-FLOAT_COLS = ["last_placed_score"]
 
 
 def load_dges_summary(csv_path: Path | str) -> pd.DataFrame:
@@ -17,15 +14,15 @@ def load_dges_summary(csv_path: Path | str) -> pd.DataFrame:
     df = pd.read_csv(path, dtype=str, keep_default_na=True)
     df.columns = [c.strip() for c in df.columns]
 
-    for col in TEXT_COLS:
+    for col in DGES_TEXT_COLS:
         if col in df.columns:
             df[col] = df[col].astype("string").str.strip()
 
-    for col in INT_COLS:
+    for col in DGES_INT_COLS:
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="raise").astype("Int64")
 
-    for col in FLOAT_COLS:
+    for col in DGES_FLOAT_COLS:
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="raise").astype("Float64")
 

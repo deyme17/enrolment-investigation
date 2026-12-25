@@ -5,29 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-REQUIRED_COLUMNS = [
-    "source_id",
-    "publisher",
-    "title",
-    "url",
-    "retrieval_date",
-    "observation_period",
-    "file_or_table",
-    "programme_scope",
-    "notes_and_reuse",
-]
-
-TEXT_COLUMNS = [
-    "source_id",
-    "publisher",
-    "title",
-    "url",
-    "retrieval_date",
-    "observation_period",
-    "file_or_table",
-    "programme_scope",
-    "notes_and_reuse",
-]
+from src.constants import SOURCE_TEXT_COLUMNS, SOURCE_TEXT_COLUMNS
 
 
 @dataclass(frozen=True)
@@ -46,9 +24,9 @@ class SourceEntry:
 def load_registry(csv_path: Path | str = Path("docs/sources.csv")) -> pd.DataFrame:
     """Load sources.csv with all identifier/metadata columns preserved as text."""
     path = Path(csv_path)
-    df = pd.read_csv(path, dtype={col: "string" for col in TEXT_COLUMNS})
+    df = pd.read_csv(path, dtype={col: "string" for col in SOURCE_TEXT_COLUMNS})
 
-    missing = [col for col in REQUIRED_COLUMNS if col not in df.columns]
+    missing = [col for col in SOURCE_TEXT_COLUMNS if col not in df.columns]
     if missing:
         raise ValueError(f"sources.csv missing required columns: {missing}")
 
@@ -69,7 +47,7 @@ def get_source(registry: pd.DataFrame, source_id: str) -> SourceEntry:
     if len(matches) != 1:
         raise KeyError(f"Expected exactly 1 row for source_id={source_id!r}, got {len(matches)}")
     row = matches.iloc[0]
-    return SourceEntry(*(str(row[col]) for col in REQUIRED_COLUMNS))
+    return SourceEntry(*(str(row[col]) for col in SOURCE_TEXT_COLUMNS))
 
 
 def resolve_raw_file(
