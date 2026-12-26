@@ -15,10 +15,24 @@ COMPRESSION_COUNT_COLS = ["first_preferences", "total_applications", "placements
 
 TARGET_INST_CODES = {"3243", "3053", "3118"}  # UPTomar/ESTA, IPCB, ISEL
 
+TARGET_COURSES = {("3243", "L143"), ("3053", "L275"), ("3118", "L052")}
+
 INFOCURSOS_SHEETS_SLUGS = [
     ("Formas Ingresso", "infocursos_entry_routes"),
     ("Situacao Apos 1 Ano", "infocursos_after_1y"),
 ]
+
+INFOCURSOS_WORKBOOKS = ["Infocursos_2026.xlsx", "Infocursos_2025.xlsx"]
+
+INFOCURSOS_COHORT_OVERRIDES = {
+    ("Infocursos_2026.xlsx", "Situacao Apos 1 Ano", "2024/25_2023/24"): "2022/23-2023/24",
+}
+
+INFOCURSOS_HEADLINE_CATEGORIES = {
+    "PercentagemOpcao1ConcursoNacional",
+    "PercentagemOutrosRegimes",
+    "PercentagemNaoEncontradosEnsinoSuperior",
+}
 
 DISALLOWED_LICENCIATURA_SHEETS = {"Numero Inscritos"}
 
@@ -32,6 +46,16 @@ SUPPORTED_INFOCURSOS_SHEETS = {
     "Inscritos por Idade",
     "Desemprego Registado",
     "Taxa de Conclusao",
+}
+
+INFOCURSOS_RENAME = {
+    "Estabelecimento": "institution_name",
+    "CodigoEstabelecimento": "institution_code",
+    "UnidadeOrganica": "unit_name",
+    "CodigoUnidadeOrganica": "unit_code",
+    "NomeCurso": "course_name",
+    "CodigoCurso": "course_code",
+    "Grau": "degree_level",
 }
 
 
@@ -70,6 +94,16 @@ DGES_INT_COLS = [
 ]
 
 DGES_FLOAT_COLS = ["last_placed_score"]
+
+CNA_OUTPUT_COLS = [
+    *DGES_TEXT_COLS,
+    "is_target",
+    *DGES_INT_COLS,
+    *DGES_FLOAT_COLS,
+    "placement_to_place_ratio",
+    "first_pref_to_place_ratio",
+    "is_suppressed",
+]
 
 
 # === processed data schema ===
