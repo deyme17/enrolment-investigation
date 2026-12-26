@@ -9,11 +9,11 @@ Execution plan for [`PROBLEM.md`](PROBLEM.md). Individual project for *Armazenam
 | # | Deliverable | Requirement | Status |
 |---|---|---|---|
 | D1 | One-page proposal | Audiences, decisions, priorities, scope, inspected sources, limitations | [✓] |
-| D2 | Question register | Notebook table (`PROBLEM.md` §4): audience, decision, population, period, measure, source, status | [ ] |
-| D3 | Process report (PDF) | ~5-8 pages (excl. references/appendices); every figure traceable to source and calculation | [ ] |
+| D2 | Question register | Notebook table (`PROBLEM.md` §4): audience, decision, population, period, measure, source, status | [✓] |
+| D3 | Process report (PDF) | ~5-8 pages (excl. references/appendices); every figure traceable to source and calculation | [✓] |
 | D4 | Leadership presentation (PDF) | 6-8 slides; 8-min talk + 5-min individual defence | [ ] |
-| D5 | Reproducible code | Notebooks or `src/` with explicit run order and checks | [ ] |
-| D6 | Supporting files | `README.md`, `environment.yml`, `sources.csv`, `data-dictionary.md`, `data/raw`, `data/processed`, `outputs/` | [ ] |
+| D5 | Reproducible code | Notebooks or `src/` with explicit run order and checks | [✓] |
+| D6 | Supporting files | `README.md`, `environment.yml`, `sources.csv`, `data-dictionary.md`, `data/raw`, `data/processed`, `outputs/` | [✓] |
 | D7 | Optional dashboard | Supports D3/D4 only; needs launch steps and static view | [ ] |
 | D8 | Final ZIP (Teams) | Report, slides PDF, and supporting files | [ ] |
 
@@ -72,8 +72,8 @@ Inspect one table/source first (population, period, row meaning, manual spot-che
 
 ```text
 enrolment-investigation/
+├── README.md
 ├── docs/
-│   ├── README.md
 │   ├── PROBLEM.md
 │   ├── WORKPLAN.md
 │   ├── sources.csv

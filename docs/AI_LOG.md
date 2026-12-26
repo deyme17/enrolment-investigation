@@ -6,3 +6,8 @@ Record of substantive AI assistance used during `enrolment-investigation`, per c
 |---|---|---|---|
 | 2026-12-15 | Claude | Drafted `WORKPLAN.md` and a first `PROBLEM.md` structure from the course brief | I chose the scope (ITM, old versus new plan), wrote the final `PROBLEM.md` (comparison group, periods, questions, rules) and reviewed the plan against the brief |
 | 2026-12-15 | Claude | Read Despacho 9184/2020 and a screenshot of the new plan; flagged inconsistencies in `PROBLEM.md` (area taxonomies, unverified codes, start date) | I confirmed that I started on the new plan in 2026/27 and that no despacho for it exists yet; the facts quoted from the despacho were checked against the PDF |
+| 2026-12-22 | Gemini | Asked him to update docs/ considering the raw data from sources i found | I serched the sources and found the DGES and InfoCursos data (and `Relatório_ESTT_24-25.pdf` too), then I checked the updates in docs/ against the sources and the data dictionary |
+| 2026-12-25 | Copilot | Asked him to you collect all the uppercase constants in src/ in constants.py (update imports) | Ordered that cinstants in the logic order (imo), deleted the dublicated constant with another name |
+| 2026-12-25 | ChatGPT | Asked him to make regular expressions for the constants in constants.py | I checked the regexes against the constants and the code |
+| 2026-12-25 | ChatGPT | Asked him to make tests for `parse_dges_phase1_pdf` function from `src/io/dges_pdf.py` | I verified tests and fixed imports |
+| 2026-12-26 | Claude | Updated `PROBLEM.md`, `data-dictionary.md` | I decided that course totals may be shown without private information; made a review of the wording |

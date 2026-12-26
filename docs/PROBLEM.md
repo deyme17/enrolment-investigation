@@ -25,7 +25,7 @@ Execution schedule and deliverables are in [`WORKPLAN.md`](WORKPLAN.md).
 * **Study level:** Strictly **1st-cycle *licenciatura* (180 ECTS)**; CTeSP and master's programmes are excluded from intake counts.
 * **Comparison group (CNAEF `481`, public polytechnic *licenciaturas*, similar institutional scale):**
   * *Licenciatura em Informática e Multimédia* — Instituto Politécnico de Castelo Branco (`3053/L275`)
-  * *Licenciatura em Engenharia Informática* — Instituto Politécnico de Santarém (regional polytechnic benchmark; R/A-Ef 596/2011/AL02)
+  ~~* *Licenciatura em Engenharia Informática* — Instituto Politécnico de Santarém (regional polytechnic benchmark; R/A-Ef 596/2011/AL02) - Dados Estatísticos de Candidaturas Anteriores: Não Disponíveis~~
   * *Licenciatura em Engenharia Informática e Multimédia* — Instituto Politécnico de Lisboa / ISEL (`3118/L052`, disciplinary benchmark)
 * **Time windows (subject to source availability):**
   * **Multi-year / pre-2026 baseline:** Available historical CNA / DGEEC / InfoCursos years prior to the latest intake cycle (e.g., `2023/24–2025/26` for recent admission cycles; earlier cohorts where InfoCursos indicators apply).
@@ -51,11 +51,19 @@ Status values: `planned`, `investigating`, `revised`, `deferred`, `unanswered`.
 | Q1 | How did first-preference demand for ITM evolve across available CNA cycles, compared with selected similar *licenciaturas*? | Course director | DGES CNA statistics (`ec17`–`ec24`, CNA 2026) | planned |
 | Q2 | How did the placement-to-place ratio for ITM change by CNA phase (1, 2, 3), keeping each phase separate rather than summing across phases? | Course director | DGES CNA phase results | planned |
 | Q3 | Do similar placement counts for ITM mask differences in first-choice demand? | Course director | DGES CNA statistics | planned |
-| Q4 | What is the gap between offered places and first-year, first-time registrations for ITM in available institutional/national series? | Course director, school leadership | IPT Activity Reports, DGEEC | planned |
+| Q4 | How many first-year, first-time registrations did ITM have, and what is the gap between places and registrations across all UPTomar *licenciaturas*? | Course director, school leadership | IPT Activity Report 2025 | revised |
 | Q5 | Which entry routes contribute to ITM registered intake across the cohorts covered by available data? | School leadership | InfoCursos (`Formas Ingresso`), IPT reports | revised |
 | Q6 | What share of each available ITM cohort is not enrolled in national higher education one year later, and how does it compare with benchmark courses? | Course director, rectorate | InfoCursos (`Situacao Apos 1 Ano`) | revised |
 | Q7 | Are observed demand and intake patterns specific to ITM or shared across the CNAEF `481` comparison group? | Rectorate | DGES, DGEEC, InfoCursos | planned |
 | Q8 | What is documented about the new/current study plan (structure, ECTS, effective status/registration) and what questions remain open for early `2026/27` intake? | Course director | IPT course page, *Diário da República* / DGES | revised |
+
+### Revision log
+
+| Date | Change | Reason |
+|---|---|---|
+| 2026-12-26 | Q4 no longer asks for an ITM place–registration gap | The IPT 2025 report gives ITM registrations, but no places across all entry routes per course |
+| 2026-12-26 | Q8 covers three plan versions | Neither plan on the IPT portal matches *Despacho n.º 9184/2020* |
+| 2026-12-26 | Privacy rule (§5) now allows course totals below 5 | Hiding them removed the measures needed for Q1–Q3; subgroups and scores stay protected |
 
 ---
 
@@ -68,10 +76,15 @@ Status values: `planned`, `investigating`, `revised`, `deferred`, `unanswered`.
 * **First-year, first-time student:** First enrolment in the 1st year of *this* programme (may have prior higher education elsewhere).
 * **Cohort:** All students first enrolled in ITM in a given academic year.
 * **UPTomar / IPT:** Same institution; join records using official institution and school codes (`3243`), not names alone.
+* **Course total:** A published count for a whole course (and CNA phase): places, applications, first preferences, placements, first-year registrations.
+* **Subgroup:** Any breakdown of a course total, such as by sex, entry route or one-year outcome.
 
 **Counting, source & privacy rules**
 * Define the unit of observation (person, preference, or placement event) before aggregating; never sum placements across CNA phases as distinct individuals.
 * Never treat unknown/suppressed values as zero, and never compute ratios with a zero denominator.
 * In InfoCursos, `Numero Inscritos` covers CTeSP and master's programmes (not *licenciaturas*), and *"Other entry routes"* does not isolate CTeSP diploma holders.
 * Report the one-year attrition metric strictly as *"not enrolled in national higher education one year later"* (it does not distinguish transfer abroad, workforce entry, or later return).
-* Use published aggregates only. Do not retain names, identifiers, or raw candidate-level HTML, and suppress/merge any subgroup with **$N < 5$** to prevent re-identification.
+* Use published aggregates only. Do not retain names, identifiers, or raw candidate-level HTML.
+* Course totals may be shown, including values below 5.
+* Suppress or merge any **subgroup** with **$N < 5$**, and hide further cells where the value could otherwise be recovered.
+* Suppress last-placed and mean scores when a course and phase has 1–4 placements.
