@@ -7,40 +7,44 @@ from pathlib import Path
 import pandas as pd
 
 from src.constants import (
-    COMPRESSION_COUNT_COLS,
+    CNA_OUTPUT_COLS,
     INFOCURSOS_SHEETS_SLUGS,
+    INFOCURSOS_WORKBOOKS,
     PROCESSED_DIR,
     PROCESSED_UNIQUE_KEY,
+    TARGET_COURSES,
     TARGET_INST_CODES,
 )
-from src.io.dges_pdf import parse_dges_phase1_pdf
+from src.io.dges_pdf import parse_dges_pdf
 from src.io.dges_summary import load_dges_summary
-from src.io.infocursos import load_infocursos_sheet
+from src.io.infocursos import load_infocursos_sheet, to_indicator_rows
+from src.io.ipt import load_curriculum, load_registrations
 from src.io.registry import audit_availability, load_registry
 from src.transform.metrics import (
-    apply_small_cell_suppression,
     compute_cna_phase_metrics,
+    suppress_cna_admissions,
+    suppress_pdf_subgroups,
+    suppress_shares,
 )
 from src.validate.checks import assert_unique_key
 
 
+def _write(df: pd.DataFrame, output_dir: Path, name: str, manifest: dict) -> None:
+    """Write one table as both parquet and CSV and record it in the manifest."""
+    df.to_parquet(output_dir / f"{name}.parquet", index=False)
+    df.to_csv(output_dir / f"{name}.csv", index=False)
+    manifest["outputs"][name] = {"rows": len(df)}
+    if "is_suppressed" in df:
+        manifest["outputs"][name]["suppressed_rows"] = int(df["is_suppressed"].sum())
+
+
 def run_pipeline(
     registry_path: Path = Path("docs/sources.csv"),
-    dges_summary_path: Path = Path("data/raw/dges/dges_guide_L143_summary_transcribed.csv"),
-    dges_pdf_dir: Path = Path("data/raw/dges"),
-    infocursos_path: Path = Path("data/raw/infocursos/Infocursos_2025.xlsx"),
+    raw_dir: Path = Path("data/raw"),
     output_dir: Path = PROCESSED_DIR,
 ) -> dict:
-    for path in (registry_path, dges_summary_path, infocursos_path):
-        if not path.is_file():
-            raise FileNotFoundError(f"File not found: {path}")
-
     output_dir.mkdir(parents=True, exist_ok=True)
-    manifest: dict = {
-        "run_at_utc": datetime.now(UTC).isoformat(),
-        "outputs": {},
-        "missing_sources": [],
-    }
+    manifest: dict = {"run_at_utc": datetime.now(UTC).isoformat(), "outputs": {}}
 
     # registry
     registry = load_registry(registry_path)
@@ -50,43 +54,46 @@ def run_pipeline(
         ~availability["available_locally"], "source_id"
     ].tolist()
 
-    # dges
-    dges = load_dges_summary(dges_summary_path)
-    dges = compute_cna_phase_metrics(dges)
-    dges = apply_small_cell_suppression(dges, count_cols=COMPRESSION_COUNT_COLS)
-    dges_out_path = output_dir / "dges_summary_metrics.parquet"
-    dges.to_csv(dges_out_path, index=False)
-    manifest["outputs"]["dges_summary_metrics"] = {
-        "path": str(dges_out_path),
-        "rows": int(len(dges)),
-        "suppressed_rows": int(dges["is_suppressed"].sum()),
-    }
+    # cna admissions
+    cna = pd.concat(
+        [load_dges_summary(p) for p in sorted((raw_dir / "dges").glob("*_transcribed.csv"))],
+        ignore_index=True,
+    )
+    assert_unique_key(cna, PROCESSED_UNIQUE_KEY)
+    cna = suppress_cna_admissions(cna)
+    cna = compute_cna_phase_metrics(cna)[CNA_OUTPUT_COLS]
+    _write(cna, output_dir, "cna_admissions", manifest)
 
-    # dges phase 1 pdfs
-    pdf_paths = sorted(dges_pdf_dir.glob("ec*.pdf")) if dges_pdf_dir.is_dir() else []
-    if pdf_paths:
-        pdf_frames = [parse_dges_phase1_pdf(p) for p in pdf_paths]
-        dges_pdfs = pd.concat(pdf_frames, ignore_index=True)
-        assert_unique_key(dges_pdfs, PROCESSED_UNIQUE_KEY)
-        pdf_out_path = output_dir / "dges_phase1_pdfs.parquet"
-        dges_pdfs.to_parquet(pdf_out_path, index=False)
-        manifest["outputs"]["dges_phase1_pdfs"] = {
-            "path": str(pdf_out_path),
-            "rows": int(len(dges_pdfs)),
-            "files_parsed": [p.name for p in pdf_paths],
-        }
+    # dges
+    pdfs = pd.concat(
+        [parse_dges_pdf(p) for p in sorted((raw_dir / "dges").glob("ec*.pdf"))],
+        ignore_index=True,
+    )
+    assert_unique_key(pdfs, PROCESSED_UNIQUE_KEY)
+    pdfs = suppress_pdf_subgroups(pdfs)
+    _write(pdfs, output_dir, "dges_pdf_breakdown", manifest)
 
     # infocursos
-    for sheet, slug in INFOCURSOS_SHEETS_SLUGS:
-        infocursos_sheet = load_infocursos_sheet(
-            infocursos_path, sheet_name=sheet, inst_codes=TARGET_INST_CODES,
-        )
-        infocursos_out_path = output_dir / f"{slug}.parquet"
-        infocursos_sheet.to_parquet(infocursos_out_path, index=False)
-        manifest["outputs"][slug] = {
-            "path": str(infocursos_out_path),
-            "rows": int(len(infocursos_sheet)),
-        }
+    frames = []
+    for workbook in INFOCURSOS_WORKBOOKS:
+        for sheet, _ in INFOCURSOS_SHEETS_SLUGS:
+            loaded = load_infocursos_sheet(
+                raw_dir / "infocursos" / workbook, sheet, inst_codes=TARGET_INST_CODES
+            )
+            wanted = [k in TARGET_COURSES for k in zip(loaded["unit_code"], loaded["course_code"])]
+            frames.append(to_indicator_rows(loaded[wanted]))
+    indicators = suppress_shares(pd.concat(frames, ignore_index=True))
+    assert_unique_key(
+        indicators,
+        ["inst_code", "course_code", "indicator_name", "cohort_window", "category"],
+    )
+    _write(indicators, output_dir, "infocursos_indicators", manifest)
+
+    # ipt report and study plans
+    registrations = load_registrations(raw_dir / "ipt" / "registrations_transcribed.csv")
+    _write(registrations, output_dir, "registrations_gap", manifest)
+    curriculum = load_curriculum(raw_dir / "ipt" / "itm_curriculum_transcribed.csv")
+    _write(curriculum, output_dir, "itm_curriculum_plans", manifest)
 
     # save manifest
     manifest_path = output_dir / "pipeline_manifest.json"
@@ -105,22 +112,10 @@ if __name__ == "__main__":
         help="Path to the source registry CSV.",
     )
     parser.add_argument(
-        "--dges",
+        "--raw",
         type=Path,
-        default=Path("data/raw/dges/dges_guide_L143_summary_transcribed.csv"),
-        help="Path to the transcribed DGES summary CSV.",
-    )
-    parser.add_argument(
-        "--dges-pdf-dir",
-        type=Path,
-        default=Path("data/raw/dges"),
-        help="Directory containing DGES ec*.pdf files.",
-    )
-    parser.add_argument(
-        "--infocursos",
-        type=Path,
-        default=Path("data/raw/infocursos/Infocursos_2025.xlsx"),
-        help="Path to the Infocursos Excel file.",
+        default=Path("data/raw"),
+        help="Path to the raw directory.",
     )
     parser.add_argument(
         "--out",
@@ -132,9 +127,7 @@ if __name__ == "__main__":
 
     result = run_pipeline(
         registry_path=args.registry,
-        dges_summary_path=args.dges,
-        dges_pdf_dir=args.dges_pdf_dir,
-        infocursos_path=args.infocursos,
+        raw_dir=args.raw,
         output_dir=args.out,
     )
 
