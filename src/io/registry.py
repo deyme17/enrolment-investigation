@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.constants import SOURCE_TEXT_COLUMNS, SOURCE_TEXT_COLUMNS
+from src.constants import SOURCE_TEXT_COLUMNS
 
 
 @dataclass(frozen=True)

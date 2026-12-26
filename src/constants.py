@@ -1,6 +1,5 @@
 from pathlib import Path
 
-
 # === paths ===
 
 PROCESSED_DIR = Path("data/processed")

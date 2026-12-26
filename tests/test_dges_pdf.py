@@ -3,8 +3,6 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import pandas as pd
-import pytest
-
 from src.io.dges_pdf import parse_dges_phase1_pdf
 
 

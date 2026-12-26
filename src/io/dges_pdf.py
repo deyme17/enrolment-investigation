@@ -2,15 +2,25 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+
 import pandas as pd
 from pypdf import PdfReader
 
-from src.validate.checks import assert_unique_key
 from constants import (
-    YEAR_PATTERN, INSTITUTION_PATTERN, COURSE_PATTERN, FIRST_PREFERENCE_PATTERN,
-    TOTAL_PATTERN, MEAN_GRADE_PATTERN, MALE_PATTERN, FEMALE_PATTERN,
-    PROCESSED_TEXT_COLS, PROCESSED_INT_COLS, PROCESSED_FLOAT_COLS, PROCESSED_UNIQUE_KEY
+    COURSE_PATTERN,
+    FEMALE_PATTERN,
+    FIRST_PREFERENCE_PATTERN,
+    INSTITUTION_PATTERN,
+    MALE_PATTERN,
+    MEAN_GRADE_PATTERN,
+    PROCESSED_FLOAT_COLS,
+    PROCESSED_INT_COLS,
+    PROCESSED_TEXT_COLS,
+    PROCESSED_UNIQUE_KEY,
+    TOTAL_PATTERN,
+    YEAR_PATTERN,
 )
+from src.validate.checks import assert_unique_key
 
 
 def parse_dges_phase1_pdf(pdf_path: Path | str) -> pd.DataFrame:
