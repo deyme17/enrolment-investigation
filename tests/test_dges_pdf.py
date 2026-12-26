@@ -3,7 +3,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import pandas as pd
-from src.io.dges_pdf import parse_dges_phase1_pdf
+from src.io.dges_pdf import parse_dges_pdf
 
 
 def mock_pdf_reader(text):
@@ -12,7 +12,7 @@ def mock_pdf_reader(text):
     )
 
 
-def test_parse_dges_phase1_pdf_success(tmp_path):
+def test_parse_dges_pdf_success(tmp_path):
     pdf_path = tmp_path / "ec25_f1_3243.pdf"
 
     text = """
@@ -30,7 +30,7 @@ def test_parse_dges_phase1_pdf_success(tmp_path):
         "src.io.dges_pdf.PdfReader",
         return_value=mock_pdf_reader(text),
     ):
-        df = parse_dges_phase1_pdf(pdf_path)
+        df = parse_dges_pdf(pdf_path)
 
     assert len(df) == 1
 
@@ -55,7 +55,7 @@ def test_parse_dges_phase1_pdf_success(tmp_path):
     assert row["mean_placed_score"] == 145.5
 
 
-def test_parse_dges_phase1_pdf_missing_fields(tmp_path):
+def test_parse_dges_pdf_missing_fields(tmp_path):
     pdf_path = tmp_path / "ec25_f1_3243.pdf"
 
     text = """
@@ -67,7 +67,7 @@ def test_parse_dges_phase1_pdf_missing_fields(tmp_path):
         "src.io.dges_pdf.PdfReader",
         return_value=mock_pdf_reader(text),
     ):
-        df = parse_dges_phase1_pdf(pdf_path)
+        df = parse_dges_pdf(pdf_path)
 
     row = df.iloc[0]
 
@@ -81,14 +81,14 @@ def test_parse_dges_phase1_pdf_missing_fields(tmp_path):
     assert pd.isna(row["mean_placed_score"])
 
 
-def test_parse_dges_phase1_pdf_no_matches(tmp_path):
+def test_parse_dges_pdf_no_matches(tmp_path):
     pdf_path = tmp_path / "invalid.pdf"
 
     with patch(
         "src.io.dges_pdf.PdfReader",
         return_value=mock_pdf_reader("Unrelated PDF content"),
     ):
-        df = parse_dges_phase1_pdf(pdf_path)
+        df = parse_dges_pdf(pdf_path)
 
     row = df.iloc[0]
 
@@ -105,7 +105,7 @@ def test_parse_dges_phase1_pdf_no_matches(tmp_path):
         assert pd.isna(row[col])
 
 
-def test_parse_dges_phase1_pdf_column_dtypes(tmp_path):
+def test_parse_dges_pdf_column_dtypes(tmp_path):
     pdf_path = tmp_path / "ec25_f1_3243.pdf"
 
     text = """
@@ -120,7 +120,7 @@ def test_parse_dges_phase1_pdf_column_dtypes(tmp_path):
         "src.io.dges_pdf.PdfReader",
         return_value=mock_pdf_reader(text),
     ):
-        df = parse_dges_phase1_pdf(pdf_path)
+        df = parse_dges_pdf(pdf_path)
 
     assert all(
         pd.api.types.is_string_dtype(df[col])

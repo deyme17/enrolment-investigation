@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 from pypdf import PdfReader
 
-from constants import (
+from src.constants import (
     COURSE_PATTERN,
     FEMALE_PATTERN,
     FIRST_PREFERENCE_PATTERN,
@@ -23,8 +23,8 @@ from constants import (
 from src.validate.checks import assert_unique_key
 
 
-def parse_dges_phase1_pdf(pdf_path: Path | str) -> pd.DataFrame:
-    """Extract aggregate Phase 1 CNA metrics from a DGES ec{YY}_f{P}_{code}.pdf file."""
+def parse_dges_pdf(pdf_path: Path | str) -> pd.DataFrame:
+    """Extract aggregate CNA metrics from a DGES ec{YY}_f{P}_{code}.pdf file."""
     path = Path(pdf_path)
     reader = PdfReader(path)
     text = "\n".join(page.extract_text() for page in reader.pages)
