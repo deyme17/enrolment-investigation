@@ -74,7 +74,7 @@ def suppress_shares(
     out = df.copy()
     out["is_suppressed"] = False
     key = ["inst_code", "course_code", "indicator_name", "cohort_window"]
-    
+
     for _, group in out.groupby(key):
         total = group["cohort_n"].iloc[0]
         counts = (group["share_pct"] * total / 100).round()

@@ -5,8 +5,10 @@ from pathlib import Path
 import pandas as pd
 
 from src.constants import (
-    DISALLOWED_LICENCIATURA_SHEETS, INFOCURSOS_COHORT_OVERRIDES,
-    INFOCURSOS_RENAME, SUPPORTED_INFOCURSOS_SHEETS,
+    DISALLOWED_LICENCIATURA_SHEETS,
+    INFOCURSOS_COHORT_OVERRIDES,
+    INFOCURSOS_RENAME,
+    SUPPORTED_INFOCURSOS_SHEETS,
 )
 from src.validate.checks import assert_unique_key
 
@@ -32,7 +34,7 @@ def load_infocursos_sheet(
     header_rows = raw.index[raw.iloc[:, 0].fillna("").str.strip() == "Estabelecimento"]
     if len(header_rows) == 0:
         raise ValueError(f"Could not locate the header row in {path.name} [{sheet_name}]")
-    
+
     hdr = int(header_rows[0])
     df = raw.iloc[hdr + 1 :].copy().reset_index(drop=True)
     df.columns = raw.iloc[hdr].fillna("").str.strip().tolist()

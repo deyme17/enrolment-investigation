@@ -1,5 +1,5 @@
-import pytest
 import pandas as pd
+import pytest
 from src.io.infocursos import _cohort_window, to_indicator_rows
 
 

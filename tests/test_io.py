@@ -1,7 +1,7 @@
 from pathlib import Path
 
-import pytest
 import pandas as pd
+import pytest
 from src.io.dges_summary import load_dges_summary
 from src.io.infocursos import load_infocursos_sheet
 from src.io.ipt import load_curriculum, load_registrations

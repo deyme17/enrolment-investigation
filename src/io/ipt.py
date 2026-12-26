@@ -31,5 +31,5 @@ def load_curriculum(csv_path: Path | str) -> pd.DataFrame:
         df[col] = df[col].astype("Int64")
     df["ects"] = df["ects"].astype("float")
     df["is_optional"] = df["is_optional"].astype("bool")
-    assert_unique_key(df, ["plan_version", "year", "semester", "uc_order", "uc_name"]) 
+    assert_unique_key(df, ["plan_version", "year", "semester", "uc_order", "uc_name"])
     return df
