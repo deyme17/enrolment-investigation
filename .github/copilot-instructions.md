@@ -44,13 +44,13 @@ python -m src.pipeline
 
 Useful pipeline overrides use `--registry`, `--dges`, `--infocursos`, and `--out`. The pipeline writes availability and processed outputs under `data/processed/` and a run manifest named `pipeline_manifest.json`.
 
-Run notebooks in this order, using Restart and Run All after an upstream change:
+Run script and notebooks in this order, using Restart and Run All after an upstream change:
 
 1. `notebooks/00_question_register.ipynb`
-2. `notebooks/01_acquire_extract.ipynb`
-3. `notebooks/02_prepare_check.ipynb`
-4. `notebooks/03_analysis.ipynb`
-5. `notebooks/04_figures.ipynb`
+2. `python -m src.pipeline`
+3. `notebooks/01_prepare_check.ipynb`
+4. `notebooks/02_analysis.ipynb`
+5. `notebooks/03_figures.ipynb`
 
 ## Architecture
 

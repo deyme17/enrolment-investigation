@@ -84,10 +84,9 @@ enrolment-investigation/
 │   └── processed/
 ├── notebooks/
 │   ├── 00_question_register.ipynb
-│   ├── 01_acquire_extract.ipynb
-│   ├── 02_prepare_check.ipynb
-│   ├── 03_analysis.ipynb
-│   └── 04_figures.ipynb
+│   ├── 01_prepare_check.ipynb
+│   ├── 02_analysis.ipynb
+│   └── 03_figures.ipynb
 ├── environment.yml
 ├── pyproject.toml
 ├── src/

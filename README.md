@@ -16,10 +16,10 @@ Additions to the course base environment: `lxml`, `pyarrow`, `pdfplumber`, `pypd
 ## Run order
 
 1. `notebooks/00_question_register.ipynb`
-2. `notebooks/01_acquire_extract.ipynb`
-3. `notebooks/02_prepare_check.ipynb`
-4. `notebooks/03_analysis.ipynb`
-5. `notebooks/04_figures.ipynb`
+2. `python -m src.pipeline`
+3. `notebooks/01_prepare_check.ipynb`
+4. `notebooks/02_analysis.ipynb`
+5. `notebooks/03_figures.ipynb`
 
 Use **Restart and Run All** after changing any step.
 
