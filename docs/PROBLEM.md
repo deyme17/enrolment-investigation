@@ -29,7 +29,7 @@ Execution schedule and deliverables are in [`WORKPLAN.md`](WORKPLAN.md).
   * *Licenciatura em Engenharia Informática e Multimédia* — Instituto Politécnico de Lisboa / ISEL (`3118/L052`, disciplinary benchmark)
 * **Time windows (subject to source availability):**
   * **Multi-year / pre-2026 baseline:** Available historical CNA / DGEEC / InfoCursos years prior to the latest intake cycle (e.g., `2023/24–2025/26` for recent admission cycles; earlier cohorts where InfoCursos indicators apply).
-  * **Latest / current cycle (`2026/27`):** Latest available admissions/curriculum context, treated carefully because full post-entry or one-year follow-up outcomes are not yet complete.
+  * **Latest / current cycle (`2026/27`):** Curriculum context only; admissions and registration data for this cycle are not included (see §3).
 
 ---
 
@@ -38,6 +38,7 @@ Execution schedule and deliverables are in [`WORKPLAN.md`](WORKPLAN.md).
 * **Association, not causation:** Historical and cross-course comparisons describe patterns; they do not prove why applicants chose or avoided a course or isolate one curriculum/policy factor from national demand, place quotas, or exam cutoffs.
 * **Source lags and population mismatches:** Different datasets cover different cohorts, reference dates, and programme scopes (for example, InfoCursos indicators lag behind the latest intake year, and placement totals do not equal completed registrations).
 * **Incomplete post-entry follow-up:** For the most recent `2026/27` intake, downstream outcomes such as one-year retention/status are not yet available.
+* **Latest cycle not covered:** CNA `2026/27` results and `2026/27` ITM registrations are not included: the DGES file could not be retrieved and the registrations are not yet published. Admission comparisons cover `2023/24–2025/26`.
 * **Beyond admissions numbers:** Decisions on course capacity, curriculum structure, or continuation also depend on teaching resources, academic goals, and institutional priorities.
 
 ---
@@ -48,7 +49,7 @@ Status values: `planned`, `investigating`, `revised`, `deferred`, `unanswered`.
 
 | ID | Question | Audience | Primary source | Status |
 |---|---|---|---|---|
-| Q1 | How did first-preference demand for ITM evolve across available CNA cycles, compared with selected similar *licenciaturas*? | Course director | DGES CNA statistics (`ec17`–`ec24`, CNA 2026) | planned |
+| Q1 | How did first-preference demand for ITM evolve across available CNA cycles, compared with selected similar *licenciaturas*? | Course director | DGES CNA statistics (`2023/24–2025/26`) | planned |
 | Q2 | How did the placement-to-place ratio for ITM change by CNA phase (1, 2, 3), keeping each phase separate rather than summing across phases? | Course director | DGES CNA phase results | planned |
 | Q3 | Do similar placement counts for ITM mask differences in first-choice demand? | Course director | DGES CNA statistics | planned |
 | Q4 | How many first-year, first-time registrations did ITM have, and what is the gap between places and registrations across all UPTomar *licenciaturas*? | Course director, school leadership | IPT Activity Report 2025 | revised |
@@ -64,6 +65,7 @@ Status values: `planned`, `investigating`, `revised`, `deferred`, `unanswered`.
 | 2026-12-26 | Q4 no longer asks for an ITM place–registration gap | The IPT 2025 report gives ITM registrations, but no places across all entry routes per course |
 | 2026-12-26 | Q8 covers three plan versions | Neither plan on the IPT portal matches *Despacho n.º 9184/2020* |
 | 2026-12-26 | Privacy rule (§5) now allows course totals below 5 | Hiding them removed the measures needed for Q1–Q3; subgroups and scores stay protected |
+| 2026-12-27 | Admission comparisons end at `2025/26`; Q1 source updated | CNA 2026 could not be retrieved and `2026/27` registrations are not published |
 
 ---
 
