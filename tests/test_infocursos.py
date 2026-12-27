@@ -32,16 +32,18 @@ def test_cohort_window_rejects_unreviewed_value():
 
 @pytest.fixture
 def indicator_df():
-    return pd.DataFrame({
-        "unit_code": ["3243"],
-        "course_code": ["L143"],
-        "sheet_name": ["Formas Ingresso"],
-        "source_file": ["Infocursos_2025.xlsx"],
-        "AnosInscritos": ["2024/25_2023/24"],
-        "NumeroInscritos": [40],
-        "PercentagemConcursoNacional": [75],
-        "PercentagemOutrosRegimes": [25],
-    })
+    return pd.DataFrame(
+        {
+            "unit_code": ["3243"],
+            "course_code": ["L143"],
+            "sheet_name": ["Formas Ingresso"],
+            "source_file": ["Infocursos_2025.xlsx"],
+            "AnosInscritos": ["2024/25_2023/24"],
+            "NumeroInscritos": [40],
+            "PercentagemConcursoNacional": [75],
+            "PercentagemOutrosRegimes": [25],
+        }
+    )
 
 
 def test_to_indicator_rows_reshapes_wide_to_long(indicator_df):

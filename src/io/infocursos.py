@@ -21,9 +21,7 @@ def load_infocursos_sheet(
 ) -> pd.DataFrame:
     """Load an InfoCursos sheet with its own headers, keeping codes as text."""
     if sheet_name in DISALLOWED_LICENCIATURA_SHEETS:
-        raise ValueError(
-            f"Sheet {sheet_name!r} is disallowed for licenciatura intake analysis per PROBLEM.md §5."
-        )
+        raise ValueError(f"Sheet {sheet_name!r} is disallowed for licenciatura intake analysis per PROBLEM.md §5.")
     if sheet_name not in SUPPORTED_INFOCURSOS_SHEETS:
         raise ValueError(f"Unsupported InfoCursos sheet: {sheet_name!r}")
 
@@ -61,9 +59,7 @@ def _cohort_window(file_name: str, sheet_name: str, raw_value: str) -> str:
         return INFOCURSOS_COHORT_OVERRIDES[key]
 
     if any(k[:2] == key[:2] for k in INFOCURSOS_COHORT_OVERRIDES):
-        raise ValueError(
-            f"Unreviewed cohort value {raw_value!r} in {file_name} [{sheet_name}]"
-        )
+        raise ValueError(f"Unreviewed cohort value {raw_value!r} in {file_name} [{sheet_name}]")
     return "-".join(sorted(raw_value.split("_")))
 
 
@@ -77,10 +73,9 @@ def to_indicator_rows(df: pd.DataFrame) -> pd.DataFrame:
         inst_code=df["unit_code"],
         indicator_name=df["sheet_name"],
         cohort_window=[
-            _cohort_window(f, s, y)
-            for f, s, y in zip(df["source_file"], df["sheet_name"], df[years_col])
+            _cohort_window(f, s, y) for f, s, y in zip(df["source_file"], df["sheet_name"], df[years_col], strict=False)
         ],
-        cohort_n=pd.to_numeric(df[count_col], errors="raise"), # so that small counts can be suppressed afterwards
+        cohort_n=pd.to_numeric(df[count_col], errors="raise"),  # so that small counts can be suppressed afterwards
     )
     long = wide.melt(
         id_vars=["inst_code", "course_code", "indicator_name", "cohort_window", "cohort_n"],

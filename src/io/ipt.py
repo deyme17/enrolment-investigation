@@ -18,8 +18,15 @@ def load_registrations(csv_path: Path | str) -> pd.DataFrame:
     df["place_registration_gap"] = df["places_total"] - df["new_registrations"]
     assert_unique_key(df, ["academic_year", "inst_code", "programme_scope", "course_code"])
     order = [
-        "academic_year", "inst_code", "programme_scope", "course_code", "reference_date",
-        "places_total", "new_registrations", "place_registration_gap", "source_id",
+        "academic_year",
+        "inst_code",
+        "programme_scope",
+        "course_code",
+        "reference_date",
+        "places_total",
+        "new_registrations",
+        "place_registration_gap",
+        "source_id",
     ]
     return df[order]
 

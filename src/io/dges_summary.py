@@ -27,9 +27,7 @@ def load_dges_summary(csv_path: Path | str) -> pd.DataFrame:
             df[col] = pd.to_numeric(df[col], errors="raise").astype("Float64")
 
     if "is_target" in df.columns:
-        df["is_target"] = (
-            df["is_target"].astype("string").str.strip().str.lower().map({"true": True, "false": False})
-        )
+        df["is_target"] = df["is_target"].astype("string").str.strip().str.lower().map({"true": True, "false": False})
 
     assert_unique_key(df, ["academic_year", "inst_code", "course_code", "phase"])
 

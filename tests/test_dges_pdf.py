@@ -1,4 +1,3 @@
-
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -7,9 +6,7 @@ from src.io.dges_pdf import parse_dges_pdf
 
 
 def mock_pdf_reader(text):
-    return SimpleNamespace(
-        pages=[SimpleNamespace(extract_text=lambda: text)]
-    )
+    return SimpleNamespace(pages=[SimpleNamespace(extract_text=lambda: text)])
 
 
 def test_parse_dges_pdf_success(tmp_path):
@@ -123,8 +120,7 @@ def test_parse_dges_pdf_column_dtypes(tmp_path):
         df = parse_dges_pdf(pdf_path)
 
     assert all(
-        pd.api.types.is_string_dtype(df[col])
-        for col in ["academic_year", "inst_code", "course_code", "source_file"]
+        pd.api.types.is_string_dtype(df[col]) for col in ["academic_year", "inst_code", "course_code", "source_file"]
     )
 
     assert all(

@@ -59,15 +59,17 @@ def test_headline_share_is_kept_when_another_cell_can_protect():
 
 
 def test_all_shares_are_hidden_when_cohort_is_too_small():
-    df = pd.DataFrame({
-        "inst_code": "3243",
-        "course_code": "L143",
-        "indicator_name": "Formas Ingresso",
-        "cohort_window": "2023/24–2024/25",
-        "cohort_n": 4,
-        "category": ["a", "b"],
-        "share_pct": [75, 25],
-    })
+    df = pd.DataFrame(
+        {
+            "inst_code": "3243",
+            "course_code": "L143",
+            "indicator_name": "Formas Ingresso",
+            "cohort_window": "2023/24–2024/25",
+            "cohort_n": 4,
+            "category": ["a", "b"],
+            "share_pct": [75, 25],
+        }
+    )
 
     out = suppress_shares(df)
     assert out["is_suppressed"].all()
@@ -76,15 +78,17 @@ def test_all_shares_are_hidden_when_cohort_is_too_small():
 
 
 def test_large_shares_remain_visible():
-    df = pd.DataFrame({
-        "inst_code": "3243",
-        "course_code": "L143",
-        "indicator_name": "Formas Ingresso",
-        "cohort_window": "2023/24–2024/25",
-        "cohort_n": 100,
-        "category": ["a", "b"],
-        "share_pct": [60, 40],
-    })
+    df = pd.DataFrame(
+        {
+            "inst_code": "3243",
+            "course_code": "L143",
+            "indicator_name": "Formas Ingresso",
+            "cohort_window": "2023/24–2024/25",
+            "cohort_n": 100,
+            "category": ["a", "b"],
+            "share_pct": [60, 40],
+        }
+    )
 
     out = suppress_shares(df)
 

@@ -50,9 +50,7 @@ def run_pipeline(
     registry = load_registry(registry_path)
     availability = audit_availability(registry)
     availability.to_csv(output_dir / "source_availability.csv", index=False)
-    manifest["missing_sources"] = availability.loc[
-        ~availability["available_locally"], "source_id"
-    ].tolist()
+    manifest["missing_sources"] = availability.loc[~availability["available_locally"], "source_id"].tolist()
 
     # cna admissions
     cna = pd.concat(
@@ -77,10 +75,8 @@ def run_pipeline(
     frames = []
     for workbook in INFOCURSOS_WORKBOOKS:
         for sheet, _ in INFOCURSOS_SHEETS_SLUGS:
-            loaded = load_infocursos_sheet(
-                raw_dir / "infocursos" / workbook, sheet, inst_codes=TARGET_INST_CODES
-            )
-            wanted = [k in TARGET_COURSES for k in zip(loaded["unit_code"], loaded["course_code"])]
+            loaded = load_infocursos_sheet(raw_dir / "infocursos" / workbook, sheet, inst_codes=TARGET_INST_CODES)
+            wanted = [k in TARGET_COURSES for k in zip(loaded["unit_code"], loaded["course_code"], strict=False)]
             frames.append(to_indicator_rows(loaded[wanted]))
     indicators = suppress_shares(pd.concat(frames, ignore_index=True))
     assert_unique_key(
@@ -104,6 +100,7 @@ def run_pipeline(
 # main section
 if __name__ == "__main__":
     import argparse
+
     parser = argparse.ArgumentParser(description="Run the data processing pipeline.")
     parser.add_argument(
         "--registry",
