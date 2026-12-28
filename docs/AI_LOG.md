@@ -12,3 +12,4 @@ Record of substantive AI assistance used during `enrolment-investigation`, per c
 | 2026-12-25 | ChatGPT | Asked him to make tests for `parse_dges_phase1_pdf` function from `src/io/dges_pdf.py` | I verified tests and fixed imports |
 | 2026-12-26 | Claude | Updated `PROBLEM.md`, `data-dictionary.md` | I decided that course totals may be shown without private information; made a review of the wording |
 | 2026-12-27 | Copilot | Asked him to map the registered questions from `docs/PROBLEM.md` to the `notebooks/00_question_register.ipynb` table | I checked the mapping |
+| 2026-12-28 | Claude | Asked him to check my `01_prepare_check.ipynb` notebook | I fixed some bugs and corrected some text cells |
