@@ -50,7 +50,6 @@ Run script and notebooks in this order, using Restart and Run All after an upstr
 2. `python -m src.pipeline`
 3. `notebooks/01_prepare_check.ipynb`
 4. `notebooks/02_analysis.ipynb`
-5. `notebooks/03_figures.ipynb`
 
 ## Architecture
 

@@ -51,7 +51,7 @@ Definitions, data types, allowed values, and missing-value conventions for all p
 ### Source-validation notes (internal, not for publication)
 
 - **2025/26, Phase 1, course `3243/L143`:** The source reports a mean `Nota de Candidatura`, but leaves `Nota de Candidatura do Último Colocado pelo Contingente Geral` blank. Therefore, `last_placed_score` must remain `NaN`. These are different statistics and the mean must not replace the last-placed score.
-- **2024/25, Phase 1, course `3243/L143`:** The summary table reports `Média dos Colocados` as `132,4`, whereas `ec24_f1_3243L143.pdf` reports `132.3`. Preserve the extracted source value according to the chosen authoritative source and document the discrepancy in `02_prepare_check.ipynb`; do not silently reconcile the two figures.
+- **2024/25, Phase 1, course `3243/L143`:** The summary table reports `Média dos Colocados` as `132,4`, whereas `ec24_f1_3243L143.pdf` reports `132.3`. Preserve the extracted source value according to the chosen authoritative source and document the discrepancy in `01_prepare_check.ipynb`; do not silently reconcile the two figures.
 
 ---
 

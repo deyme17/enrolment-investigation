@@ -19,7 +19,6 @@ Additions to the course base environment: `lxml`, `pyarrow`, `pdfplumber`, `pypd
 2. `python -m src.pipeline`
 3. `notebooks/01_prepare_check.ipynb`
 4. `notebooks/02_analysis.ipynb`
-5. `notebooks/03_figures.ipynb`
 
 Use **Restart and Run All** after changing any step.
 

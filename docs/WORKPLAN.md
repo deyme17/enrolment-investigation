@@ -85,8 +85,7 @@ enrolment-investigation/
 ├── notebooks/
 │   ├── 00_question_register.ipynb
 │   ├── 01_prepare_check.ipynb
-│   ├── 02_analysis.ipynb
-│   └── 03_figures.ipynb
+│   └── 02_analysis.ipynb
 ├── environment.yml
 ├── pyproject.toml
 ├── src/

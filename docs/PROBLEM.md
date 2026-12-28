@@ -25,7 +25,7 @@ Execution schedule and deliverables are in [`WORKPLAN.md`](WORKPLAN.md).
 * **Study level:** Strictly **1st-cycle *licenciatura* (180 ECTS)**; CTeSP and master's programmes are excluded from intake counts.
 * **Comparison group (CNAEF `481`, public polytechnic *licenciaturas*, similar institutional scale):**
   * *Licenciatura em Informática e Multimédia* — Instituto Politécnico de Castelo Branco (`3053/L275`)
-  ~~* *Licenciatura em Engenharia Informática* — Instituto Politécnico de Santarém (regional polytechnic benchmark; R/A-Ef 596/2011/AL02) - Dados Estatísticos de Candidaturas Anteriores: Não Disponíveis~~
+  * ~~*Licenciatura em Engenharia Informática* — Instituto Politécnico de Santarém (regional polytechnic benchmark; R/A-Ef 596/2011/AL02)~~ - Dados Estatísticos de Candidaturas Anteriores: Não Disponíveis
   * *Licenciatura em Engenharia Informática e Multimédia* — Instituto Politécnico de Lisboa / ISEL (`3118/L052`, disciplinary benchmark)
 * **Time windows (subject to source availability):**
   * **Multi-year / pre-2026 baseline:** Available historical CNA / DGEEC / InfoCursos years prior to the latest intake cycle (e.g., `2023/24–2025/26` for recent admission cycles; earlier cohorts where InfoCursos indicators apply).
