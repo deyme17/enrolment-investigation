@@ -1,11 +1,11 @@
 import pandas as pd
 import pytest
 from src.transform.metrics import (
-    apply_small_cell_suppression,
     compute_cna_phase_metrics,
     compute_one_year_not_enrolled_share,
     compute_route_shares,
 )
+from src.transform.supression import apply_small_cell_suppression
 
 
 def test_small_cell_suppression_preserves_zero_and_masks_1_to_4():

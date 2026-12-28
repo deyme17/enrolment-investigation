@@ -20,8 +20,8 @@ from src.io.dges_summary import load_dges_summary
 from src.io.infocursos import load_infocursos_sheet, to_indicator_rows
 from src.io.ipt import load_curriculum, load_registrations
 from src.io.registry import audit_availability, load_registry
-from src.transform.metrics import (
-    compute_cna_phase_metrics,
+from src.transform.metrics import compute_cna_phase_metrics
+from src.transform.supression import (
     suppress_cna_admissions,
     suppress_pdf_subgroups,
     suppress_shares,

@@ -1,9 +1,6 @@
 import pandas as pd
-from src.transform.metrics import (
-    compute_cna_phase_metrics,
-    suppress_cna_admissions,
-    suppress_shares,
-)
+from src.transform.metrics import compute_cna_phase_metrics
+from src.transform.supression import suppress_cna_admissions, suppress_shares
 
 
 def test_course_totals_stay_but_small_group_score_is_hidden():
