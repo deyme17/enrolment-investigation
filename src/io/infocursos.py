@@ -60,7 +60,7 @@ def _cohort_window(file_name: str, sheet_name: str, raw_value: str) -> str:
 
     if any(k[:2] == key[:2] for k in INFOCURSOS_COHORT_OVERRIDES):
         raise ValueError(f"Unreviewed cohort value {raw_value!r} in {file_name} [{sheet_name}]")
-    return "-".join(sorted(raw_value.split("_")))
+    return "-".join(sorted(part for part in raw_value.split("_") if part))
 
 
 def to_indicator_rows(df: pd.DataFrame) -> pd.DataFrame:
