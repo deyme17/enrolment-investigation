@@ -1,7 +1,7 @@
 # PROBLEM: enrolment-investigation
 
 What we investigate, for whom, and what the evidence can and cannot say.
-Execution schedule and deliverables are in [`WORKPLAN.md`](WORKPLAN.md).
+Execution schedule and deliverables are in [`WORKPLAN.md`](docs/WORKPLAN.md).
 
 ---
 
@@ -45,7 +45,7 @@ Execution schedule and deliverables are in [`WORKPLAN.md`](WORKPLAN.md).
 
 ## 4. Question register
 
-Status values: `planned`, `investigating`, `revised`, `deferred`, `unanswered`, `answered`. A question can be both `revised` and `answered`; answers and their limits are in [`RESULTS.md`](RESULTS.md).
+Status values: `planned`, `investigating`, `revised`, `deferred`, `unanswered`, `answered`. A question can be both `revised` and `answered`; answers and their limits are in [`RESULTS.md`](docs/RESULTS.md).
 
 | ID | Question | Audience | Primary source | Status |
 |---|---|---|---|---|

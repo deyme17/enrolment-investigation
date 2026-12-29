@@ -2,7 +2,7 @@
 
 Reproducible analysis of entry into the ITM licenciatura (3243/L143) at UPTomar, comparing the previous study plan with the new plan (first intake 2026/27). Individual project for *Armazenamento de Grandes Volumes de Dados* (LITM, 2026-2027).
 
-Start with [`PROBLEM.md`](PROBLEM.md) (question, scope, rules) and [`WORKPLAN.md`](WORKPLAN.md) (phases, deliverables).
+Start with [`PROBLEM.md`](docs/PROBLEM.md) (question, scope, rules) and [`WORKPLAN.md`](docs/WORKPLAN.md) (phases, deliverables).
 The results of the investigation can be found in [`RESULTS.md`](docs/RESULTS.md), along with all of the charts, interpretations, and conclusions.
 
 ## Set up
@@ -36,4 +36,4 @@ Only published aggregates are used. No names, identifiers or raw personal-row fi
 
 ## AI assistance
 
-See [`AI_LOG.md`](AI_LOG.md).
+See [`AI_LOG.md`](docs/AI_LOG.md).
