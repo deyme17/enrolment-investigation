@@ -13,3 +13,4 @@ Record of substantive AI assistance used during `enrolment-investigation`, per c
 | 2026-12-26 | Claude | Updated `PROBLEM.md`, `data-dictionary.md` | I decided that course totals may be shown without private information; made a review of the wording |
 | 2026-12-27 | Copilot | Asked him to map the registered questions from `docs/PROBLEM.md` to the `notebooks/00_question_register.ipynb` table | I checked the mapping |
 | 2026-12-28 | Claude | Asked him to check my `01_prepare_check.ipynb` notebook | I fixed some bugs and corrected some text cells |
+| 2026-12-29 | Claude | Asked him check my analysis, find mistakes and make chart more beautiful | Edited all the bugs and mistakes that the Claude found, corrected the chart view to make it to my taste |
