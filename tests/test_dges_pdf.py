@@ -2,6 +2,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import pandas as pd
+import pytest
 from src.io.dges_pdf import parse_dges_pdf
 
 
@@ -139,3 +140,54 @@ def test_parse_dges_pdf_column_dtypes(tmp_path):
     )
 
     assert str(df["mean_placed_score"].dtype) == "Float64"
+
+
+def test_parse_dges_pdf_splits_merged_placed_and_pct(tmp_path):
+    """Merged '4819' (48 placed, 19% of 250 candidates) must split to 48, not 4819."""
+    pdf_path = tmp_path / "ec25_f1_3053.pdf"
+
+    # pct = that group's CANDIDATES / all candidates
+    # first option: 100 / 250 = 40% -> 48 placed -> "4840"
+    # male:         150 / 250 = 60% ->  3 placed -> "360"  (small subgroup < 5)
+    # female:       100 / 250 = 40% -> 57 placed -> "5740"
+    text = """
+    ACESSO AO ENSINO SUPERIOR 2025 1ª Fase
+    Estabelecimento: 3053
+    Curso Superior: L275
+    1ª 100 4840
+    Total 250 60
+    Nota de candidatura 138.0
+    Masc. 150 360
+    Femin. 100 5740
+    """
+
+    with patch(
+        "src.io.dges_pdf.PdfReader",
+        return_value=mock_pdf_reader(text),
+    ):
+        df = parse_dges_pdf(pdf_path)
+
+    row = df.iloc[0]
+    assert row["candidates"] == 250
+    assert row["placed"] == 60
+    assert row["candidates_first_option"] == 100
+    assert row["placed_first_option"] == 48
+    assert row["candidates_male"] == 150
+    assert row["placed_male"] == 3
+    assert row["candidates_female"] == 100
+    assert row["placed_female"] == 57
+
+
+@pytest.mark.parametrize(
+    ("merged", "candidates", "total", "expected"),
+    [
+        ("4819", 48, 250, 48),       # 48/250 = 19.2% -> 19
+        ("31", 3, 250, 3),           # 3/250 = 1.2% -> 1 (escaped-suppression case)
+        ("125", 12, 250, 12),        # 12/250 = 4.8% -> 5
+        ("19", 19, 100, None),       # ambiguous: cannot tell placed=1, pct=9 vs unmerged
+        ("4899", 48, 250, None),     # percentage mismatch
+    ],
+)
+def test_split_placed_cases(merged, candidates, total, expected):
+    from src.io.dges_pdf import _split_placed
+    assert _split_placed(merged, candidates, total) == expected

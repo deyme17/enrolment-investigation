@@ -23,6 +23,29 @@ from src.constants import (
 from src.validate.checks import assert_unique_key
 
 
+def _split_placed(merged: str, candidates: int, total_candidates: int) -> int | None:
+    """Split the placed count from the candidates' percentage glued to it."""
+    pct = str(int(100 * candidates / total_candidates + 0.5))  # round half up, not to even
+    if merged.endswith(pct) and len(merged) > len(pct):
+        return int(merged.removesuffix(pct))
+    return None
+
+
+def extract_placed(
+    match: re.Match[str] | None,
+    candidates: int | None,
+    total_candidates: int | None,
+) -> int | pd.api.typing.NAType:
+    if not match:
+        return pd.NA
+    merged = match.group(2)
+    if candidates is not None and total_candidates:
+        split = _split_placed(merged, candidates, total_candidates)
+        if split is not None:
+            return split
+    return int(merged)
+
+
 def parse_dges_pdf(pdf_path: Path | str) -> pd.DataFrame:
     """Extract aggregate CNA metrics from a DGES ec{YY}_f{P}_{code}.pdf file."""
     path = Path(pdf_path)
@@ -42,20 +65,26 @@ def parse_dges_pdf(pdf_path: Path | str) -> pd.DataFrame:
     academic_year = f"{year}/{str(year + 1)[-2:]}" if year else pd.NA
     phase = int(year_match.group(2)) if year_match else 1
 
+    candidates = int(total_match.group(1)) if total_match else None
+    placed = int(total_match.group(2)) if total_match else None
+    candidates_first_option = int(first_pref_match.group(1)) if first_pref_match else None
+    candidates_male = int(male_match.group(1)) if male_match else None
+    candidates_female = int(female_match.group(1)) if female_match else None
+
     row = {
         "source_file": path.name,
         "academic_year": academic_year,
         "phase": phase,
         "inst_code": inst_match.group(1).strip() if inst_match else pd.NA,
         "course_code": course_match.group(1).strip() if course_match else pd.NA,
-        "candidates": int(total_match.group(1)) if total_match else pd.NA,
-        "placed": int(total_match.group(2)) if total_match else pd.NA,
-        "candidates_first_option": int(first_pref_match.group(1)) if first_pref_match else pd.NA,
-        "placed_first_option": int(first_pref_match.group(2)) if first_pref_match else pd.NA,
-        "candidates_male": int(male_match.group(1)) if male_match else pd.NA,
-        "placed_male": int(male_match.group(2)) if male_match else pd.NA,
-        "candidates_female": int(female_match.group(1)) if female_match else pd.NA,
-        "placed_female": int(female_match.group(2)) if female_match else pd.NA,
+        "candidates": candidates if candidates is not None else pd.NA,
+        "placed": placed if placed is not None else pd.NA,
+        "candidates_first_option": candidates_first_option if candidates_first_option is not None else pd.NA,
+        "placed_first_option": extract_placed(first_pref_match, candidates_first_option, candidates),
+        "candidates_male": candidates_male if candidates_male is not None else pd.NA,
+        "placed_male": extract_placed(male_match, candidates_male, candidates),
+        "candidates_female": candidates_female if candidates_female is not None else pd.NA,
+        "placed_female": extract_placed(female_match, candidates_female, candidates),
         "mean_placed_score": float(mean_grade_match.group(1)) if mean_grade_match else pd.NA,
     }
 
