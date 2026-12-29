@@ -45,18 +45,18 @@ Execution schedule and deliverables are in [`WORKPLAN.md`](WORKPLAN.md).
 
 ## 4. Question register
 
-Status values: `planned`, `investigating`, `revised`, `deferred`, `unanswered`.
+Status values: `planned`, `investigating`, `revised`, `deferred`, `unanswered`, `answered`. A question can be both `revised` and `answered`; answers and their limits are in [`RESULTS.md`](RESULTS.md).
 
 | ID | Question | Audience | Primary source | Status |
 |---|---|---|---|---|
-| Q1 | How did first-preference demand for ITM evolve across available CNA cycles, compared with selected similar *licenciaturas*? | Course director | DGES CNA statistics (`2023/24–2025/26`) | planned |
-| Q2 | How did the placement-to-place ratio for ITM change by CNA phase (1, 2, 3), keeping each phase separate rather than summing across phases? | Course director | DGES CNA phase results | planned |
-| Q3 | Do similar placement counts for ITM mask differences in first-choice demand? | Course director | DGES CNA statistics | planned |
-| Q4 | How many first-year, first-time registrations did ITM have, and what is the gap between places and registrations across all UPTomar *licenciaturas*? | Course director, school leadership | IPT Activity Report 2025 | revised |
-| Q5 | Which entry routes contribute to ITM registered intake across the cohorts covered by available data? | School leadership | InfoCursos (`Formas Ingresso`), IPT reports | revised |
-| Q6 | What share of each available ITM cohort is not enrolled in national higher education one year later, and how does it compare with benchmark courses? | Course director, rectorate | InfoCursos (`Situacao Apos 1 Ano`) | revised |
-| Q7 | Are observed demand and intake patterns specific to ITM or shared across the CNAEF `481` comparison group? | Rectorate | DGES, DGEEC, InfoCursos | planned |
-| Q8 | What is documented about the new/current study plan (structure, ECTS, effective status/registration) and what questions remain open for early `2026/27` intake? | Course director | IPT course page, *Diário da República* / DGES | revised |
+| Q1 | How did first-preference demand for ITM evolve across available CNA cycles, compared with selected similar *licenciaturas*? | Course director | DGES CNA statistics (`2023/24–2025/26`) | answered |
+| Q2 | How did the placement-to-place ratio for ITM change by CNA phase (1, 2), keeping each phase separate rather than summing across phases? | Course director | DGES CNA phase results | revised, answered |
+| Q3 | Do similar placement counts for ITM mask differences in first-choice demand? | Course director | DGES CNA statistics | answered |
+| Q4 | How many first-year, first-time registrations did ITM have, and what is the gap between places and registrations across all UPTomar *licenciaturas*? | Course director, school leadership | IPT Activity Report 2025 | revised, answered |
+| Q5 | Which entry routes contribute to ITM registered intake across the cohorts covered by available data? | School leadership | InfoCursos (`Formas Ingresso`) | revised, answered |
+| Q6 | What share of each available ITM cohort is not enrolled in national higher education one year later, and how does it compare with benchmark courses? | Course director, rectorate | InfoCursos (`Situacao Apos 1 Ano`) | revised, answered |
+| Q7 | Are observed demand and intake patterns specific to ITM or shared across the CNAEF `481` comparison group? | Rectorate | DGES, DGEEC, InfoCursos | answered |
+| Q8 | What is documented about the new/current study plan (structure, ECTS, effective status/registration) and what questions remain open for early `2026/27` intake? | Course director | IPT course page, *Diário da República* / DGES | revised, answered |
 
 ### Revision log
 
@@ -66,6 +66,8 @@ Status values: `planned`, `investigating`, `revised`, `deferred`, `unanswered`.
 | 2026-12-26 | Q8 covers three plan versions | Neither plan on the IPT portal matches *Despacho n.º 9184/2020* |
 | 2026-12-26 | Privacy rule (§5) now allows course totals below 5 | Hiding them removed the measures needed for Q1–Q3; subgroups and scores stay protected |
 | 2026-12-27 | Admission comparisons end at `2025/26`; Q1 source updated | CNA 2026 could not be retrieved and `2026/27` registrations are not published |
+| 2026-12-29 | Q2 covers Phases 1 and 2 only | The processed DGES course-guide data has no Phase 3 |
+| 2026-12-29 | Q5 source is InfoCursos only | No IPT entry-route figures are used in the analysis |
 
 ---
 
