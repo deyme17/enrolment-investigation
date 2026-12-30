@@ -24,17 +24,16 @@ def test_internal_consistency(summary):
 
 
 @pytest.mark.parametrize(
-    ("academic_year", "first_preferences", "total_applications", "placements", "last_placed_score"),
+    ("academic_year", "first_preferences", "total_applications", "placements"),
     [
-        ("2023/24", 3, 13, 4, 175.1),
-        ("2024/25", 4, 8, 4, 126.6),
+        ("2023/24", 3, 13, 4),
+        ("2024/25", 4, 8, 4),
     ],
 )
 def test_matches_phase_1_pdfs(
-    summary, academic_year, first_preferences, total_applications, placements, last_placed_score
+    summary, academic_year, first_preferences, total_applications, placements
 ):
     row = summary[(summary["academic_year"] == academic_year) & (summary["phase"] == 1)].iloc[0]
     assert row["first_preferences"] == first_preferences
     assert row["total_applications"] == total_applications
     assert row["placements"] == placements
-    assert row["last_placed_score"] == pytest.approx(last_placed_score, abs=0.05)

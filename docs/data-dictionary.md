@@ -130,6 +130,5 @@ Definitions, data types, allowed values, and missing-value conventions for all p
 
 ### Source-validation notes
 
-- *Estágio* and *Projeto* are alternatives (20 ECTS): count only one when totalling.
-- `despacho_9184_2020` and `current_2026` total 180 ECTS. `previous_portal` totals 170: the portal lists only *Estágio*/*Projeto* in year 3, semester 2.
-- The portal states no academic year or despacho for either tab. The label `current_2026` reflects the retrieval year.
+- **2025/26, Phase 1, course `3243/L143`:** the source leaves the last-placed score blank. `last_placed_score` stays `NaN` and must not be replaced by the mean.
+- **2024/25, Phase 1, course `3243/L143`:** the summary table and the course PDF report slightly different mean scores. The values are not repeated here (1–4 placements).
