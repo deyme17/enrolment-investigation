@@ -14,8 +14,7 @@ Execution plan for [`PROBLEM.md`](PROBLEM.md). Individual project for *Armazenam
 | D4 | Leadership presentation (PDF) | 6-8 slides; 8-min talk + 5-min individual defence | [ ] |
 | D5 | Reproducible code | Notebooks or `src/` with explicit run order and checks | [✓] |
 | D6 | Supporting files | `README.md`, `environment.yml`, `sources.csv`, `data-dictionary.md`, `data/raw`, `data/processed`, `outputs/` | [✓] |
-| D7 | Optional dashboard | Supports D3/D4 only; needs launch steps and static view | [ ] |
-| D8 | Final ZIP (Teams) | Report, slides PDF, and supporting files | [ ] |
+| D7 | Final ZIP (Teams) | Report, slides PDF, and supporting files | [ ] |
 
 ---
 
@@ -65,7 +64,7 @@ Inspect one table/source first (population, period, row meaning, manual spot-che
 ### Phase 7: Freeze and submit
 * [✓] Restart kernel and run all notebooks/scripts in order; verify outputs match **D3** and **D4**.
 * [✓] Pass `ruff format --check .`, `ruff check .`, and `pytest`.
-* [✓] Run a privacy scan (no names, IDs, or raw candidate-row snapshots); complete `README.md`, `sources.csv`, `data-dictionary.md`, and `AI_LOG.md`; upload **D8** ZIP to Teams.
+* [✓] Run a privacy scan (no names, IDs, or raw candidate-row snapshots); complete `README.md`, `sources.csv`, `data-dictionary.md`, and `AI_LOG.md`; upload **D7** ZIP to Teams.
 
 ---
 
