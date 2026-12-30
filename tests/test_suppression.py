@@ -10,7 +10,7 @@ def test_course_totals_stay_but_small_group_score_is_hidden():
             "first_preferences": [3],
             "total_applications": [13],
             "placements": [4],
-            "last_placed_score": [175.1],
+            "last_placed_score": [150.0],
         }
     )
     out = compute_cna_phase_metrics(suppress_cna_admissions(df)).iloc[0]
