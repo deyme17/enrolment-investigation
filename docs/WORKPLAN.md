@@ -11,10 +11,10 @@ Execution plan for [`PROBLEM.md`](PROBLEM.md). Individual project for *Armazenam
 | D1 | One-page proposal | Audiences, decisions, priorities, scope, inspected sources, limitations | [✓] |
 | D2 | Question register | Notebook table (`PROBLEM.md` §4): audience, decision, population, period, measure, source, status | [✓] |
 | D3 | Process report (PDF) | ~5-8 pages (excl. references/appendices); every figure traceable to source and calculation | [✓] |
-| D4 | Leadership presentation (PDF) | 6-8 slides; 8-min talk + 5-min individual defence | [ ] |
+| D4 | Leadership presentation (PDF) | 8-min talk + 5-min individual defence | [✓] |
 | D5 | Reproducible code | Notebooks or `src/` with explicit run order and checks | [✓] |
 | D6 | Supporting files | `README.md`, `environment.yml`, `sources.csv`, `data-dictionary.md`, `data/raw`, `data/processed`, `outputs/` | [✓] |
-| D7 | Final ZIP (Teams) | Report, slides PDF, and supporting files | [ ] |
+| D7 | Final ZIP (Teams) | Report, slides PDF, and supporting files | [✓] |
 
 ---
 
@@ -58,8 +58,8 @@ Inspect one table/source first (population, period, row meaning, manual spot-che
 
 ### Phase 6: Reporting and defence
 * [✓] Draft report (**D3**, 5-8 pages).
-* [ ] Draft presentation (**D4**, 6-8 slides, 8 min).
-* [ ] Prepare for the 5-minute defence: trace any number to source/code and justify or adjust analysis logic live.
+* [✓] Draft presentation (**D4**, 8 min).
+* [✓] Prepare for the 5-minute defence: trace any number to source/code and justify or adjust analysis logic live.
 
 ### Phase 7: Freeze and submit
 * [✓] Restart kernel and run all notebooks/scripts in order; verify outputs match **D3** and **D4**.
